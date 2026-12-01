@@ -1,4 +1,4 @@
-package src.factorizationtree;
+package factorizationtree;
 
 import java.math.BigInteger;
 import java.util.LinkedList;
