@@ -8,19 +8,21 @@ public class FactorizationTreeEntryPoint {
 	// entry point.
 	
 	public static void main(String[] args) {
-		boolean useThreshold = false;
+		boolean useThreshold = true;
 		boolean cutBounds = true;
 //		BigInteger num = new BigInteger(""+36*101);
 //		BigInteger num = new BigInteger(""+108);
-		BigInteger num = new BigInteger(""+102);
+//		BigInteger num = new BigInteger(""+102);
+		BigInteger num = new BigInteger("99999999999999999");
 
 //		NumberFactored n = new NumberFactored(108, useThreshold);
 //		 NumberFactored n = new NumberFactored(36*101, useThreshold);
 		 NumberFactored n1 = new NumberFactored(num, useThreshold);
 		 NumberFactored n = new NumberFactored(n1);
 
-		System.out.println(n.getGeneralStateAsStringBuilder(cutBounds));
-		System.out.println(n.getTreeAsStringBuilder());
+//		System.out.println(n.getGeneralStateAsStringBuilder(cutBounds));
+		System.out.println("Divisors List: " + n.getDivisorsList(cutBounds));
+//		System.out.println(n.getTreeAsStringBuilder());
 
 	}
 
