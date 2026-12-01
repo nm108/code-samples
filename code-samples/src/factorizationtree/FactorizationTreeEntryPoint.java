@@ -1,6 +1,7 @@
-package src.factorizationtree;
+package factorizationtree;
 
 import java.math.BigInteger;
+import factorizationtree.NumberFactored;
 
 public class FactorizationTreeEntryPoint {
 
@@ -10,7 +11,8 @@ public class FactorizationTreeEntryPoint {
 		boolean useThreshold = false;
 		boolean cutBounds = true;
 //		BigInteger num = new BigInteger(""+36*101);
-		BigInteger num = new BigInteger(""+108);
+//		BigInteger num = new BigInteger(""+108);
+		BigInteger num = new BigInteger(""+102);
 
 //		NumberFactored n = new NumberFactored(108, useThreshold);
 //		 NumberFactored n = new NumberFactored(36*101, useThreshold);
