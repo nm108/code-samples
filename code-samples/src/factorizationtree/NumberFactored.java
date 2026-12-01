@@ -222,6 +222,12 @@ public class NumberFactored {
 
 		return result;
 	}
+	
+	public StringBuilder getDivisorsList(boolean cutBounds) {
+		final StringBuilder result = new StringBuilder();
+		result.append(getClonedLocalDivisorsAsStringBuilder(cutBounds));
+		return result;
+	}
 
 	@Override
 	public String toString() {
