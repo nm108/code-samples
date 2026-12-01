@@ -1,18 +1,21 @@
 package src.factorizationtree;
 
+import java.math.BigInteger;
+
 public class FactorizationTreeEntryPoint {
 
 	// entry point.
 	
 	public static void main(String[] args) {
-		boolean useThreshold = true;
+		boolean useThreshold = false;
 		boolean cutBounds = true;
-		// long num = 17;
+//		BigInteger num = new BigInteger(""+36*101);
+		BigInteger num = new BigInteger(""+108);
 
 //		NumberFactored n = new NumberFactored(108, useThreshold);
-		 NumberFactored n = new NumberFactored(36*101, useThreshold);
-		// NumberFactored n1 = new NumberFactored(num, useThreshold);
-		// NumberFactored n = new NumberFactored(n1);
+//		 NumberFactored n = new NumberFactored(36*101, useThreshold);
+		 NumberFactored n1 = new NumberFactored(num, useThreshold);
+		 NumberFactored n = new NumberFactored(n1);
 
 		System.out.println(n.getGeneralStateAsStringBuilder(cutBounds));
 		System.out.println(n.getTreeAsStringBuilder());
