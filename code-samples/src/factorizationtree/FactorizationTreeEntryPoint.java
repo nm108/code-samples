@@ -13,7 +13,7 @@ public class FactorizationTreeEntryPoint {
 //		BigInteger num = new BigInteger(""+36*101);
 //		BigInteger num = new BigInteger(""+108);
 //		BigInteger num = new BigInteger(""+102);
-		BigInteger num = new BigInteger("99999999999999999");
+		BigInteger num = new BigInteger("9999999999999999");
 
 //		NumberFactored n = new NumberFactored(108, useThreshold);
 //		 NumberFactored n = new NumberFactored(36*101, useThreshold);
@@ -21,7 +21,7 @@ public class FactorizationTreeEntryPoint {
 		 NumberFactored n = new NumberFactored(n1);
 
 //		System.out.println(n.getGeneralStateAsStringBuilder(cutBounds));
-		System.out.println("Divisors List: " + n.getDivisorsList(cutBounds));
+		System.out.println("Divisors List: " + n.getClonedLocalDivisorsAsList(cutBounds));
 //		System.out.println(n.getTreeAsStringBuilder());
 
 	}
