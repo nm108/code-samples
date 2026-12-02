@@ -64,13 +64,18 @@ public class NumberFactored {
 	}
 
 	// methods.
+	
+	public static boolean isPrimeNumber(BigInteger n) {
+		NumberFactored num = new NumberFactored(n, true);
+		return num.isPrimeNumber();
+	}
 
 	public BigInteger findLeastDivisor(BigInteger n) {
 
 		if (n.compareTo(BigInteger.ZERO) <= 0) {
 			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
 		}
-
+		
 		BigInteger limit = n;
 
 		BigInteger i = BigInteger.ONE;
@@ -87,12 +92,11 @@ public class NumberFactored {
 		return i;
 	}
 
-	public void initDivisors() {
-
-		
+	public void initDivisors() {		
 		if (val.compareTo(BigInteger.ZERO) <= 0) {
 			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
-		}
+		}		
+		
 		BigInteger limit = useThreshold ? val.sqrt() : val;
 		BigInteger n = findLeastDivisor(val);
 		BigInteger total = BigInteger.ONE;
@@ -105,14 +109,11 @@ public class NumberFactored {
 
 	public BigInteger getVal() {
 		return val;
-	}
+	}	
 
 	public boolean isPrimeNumber() {
-
 		for (BigInteger divisor : divisors) {
-
 			if (!divisor.equals(BigInteger.ONE) && !divisor.equals(getVal())) {
-
 				return false;
 			}
 		}
