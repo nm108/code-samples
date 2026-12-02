@@ -97,11 +97,8 @@ public class NumberFactored {
 		BigInteger n = findLeastDivisor(val);
 		BigInteger total = BigInteger.ONE;
 		
-		for (; total.compareTo(limit) < 0; total = total.multiply(n)) {
-			n = findLeastDivisor(val.divide(total));
+		for (; total.compareTo(val) < 0 && n.compareTo(limit) <= 0; total = total.multiply(n), n = findLeastDivisor(val.divide(total))) {
 			divisors.add(n);
-			
-			
 		}
 
 	}
