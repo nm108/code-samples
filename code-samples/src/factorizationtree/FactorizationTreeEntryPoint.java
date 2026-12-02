@@ -11,10 +11,14 @@ public class FactorizationTreeEntryPoint {
 		boolean useThreshold = false;
 		boolean cutBounds = true;
 //		BigInteger num = new BigInteger(""+36*101);
-//		BigInteger num = new BigInteger(""+108);
-		BigInteger num = new BigInteger(""+102);
+//		BigInteger num = new BigInteger(""+108*108);
+//		BigInteger num = new BigInteger(""+102);
 //		BigInteger num = new BigInteger("108");
-//		BigInteger num = new BigInteger("9999999999999999999999");
+		BigInteger num = new BigInteger("103");
+//		BigInteger num = new BigInteger("999999999999999999999999");
+		
+		
+		System.out.println(num+" is prime number = "+ NumberFactored.isPrimeNumber(num));
 
 //		NumberFactored n = new NumberFactored(108, useThreshold);
 //		 NumberFactored n = new NumberFactored(36*101, useThreshold);
