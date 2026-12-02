@@ -15,10 +15,10 @@ public class NumberFactored {
 
 	// state.
 
+	private static final String NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0 = "number to factor must be greater than 0";
 	private final BigInteger val;
 	private final boolean useThreshold;
-	private final List<NumberFactored> divisors =
-			new LinkedList<NumberFactored>();
+	private final List<BigInteger> divisors = new LinkedList<BigInteger>();
 
 	// constructor methods.
 
@@ -34,27 +34,24 @@ public class NumberFactored {
 	/**
 	 * @author Andrzej Wysocki.
 	 *
-	 * @param v number to factor.
+	 * @param v            number to factor.
 	 *
-	 * @param useThreshold to find factorization of number v, we do not need
-	 *        to check divisors below a value of sqrt(val). In these cases
-	 *        we stop looking for more divisors once the threshold value
-	 *        is reached.
+	 * @param useThreshold to find factorization of number v, we do not need to
+	 *                     check divisors below a value of sqrt(val). In these cases
+	 *                     we stop looking for more divisors once the threshold
+	 *                     value is reached.
 	 *
-	 * @throws IllegalArgumentException thrown when number to factor is less
-	 *         than 1.
+	 * @throws IllegalArgumentException thrown when number to factor is less than 1.
 	 */
-	public NumberFactored(final BigInteger v,
-			final boolean useThreshold) {
+	public NumberFactored(final BigInteger v, final boolean useThreshold) {
 
 		if (v == null || v.compareTo(BigInteger.ZERO) <= 0) {
-			throw new IllegalArgumentException(
-					"number to factor must be greater than 0");
+			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
 		}
 
 		this.val = v;
 		this.useThreshold = useThreshold;
-		this.initiateDivisors();
+		this.initDivisors();
 	}
 
 	/**
@@ -68,36 +65,45 @@ public class NumberFactored {
 
 	// methods.
 
-	public void initiateDivisors() {
+	public BigInteger findLeastDivisor(BigInteger n) {
 
-		if (val.compareTo(BigInteger.ZERO) <= 0) {
-			throw new IllegalArgumentException();
+		if (n.compareTo(BigInteger.ZERO) <= 0) {
+			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
 		}
 
-		final BigInteger limit = useThreshold
-				? val.sqrt()
-				: val;
+		BigInteger limit = n;
 
-		BigInteger i = BigInteger.TWO;
+		BigInteger i = BigInteger.ONE;
 
 		while (i.compareTo(limit) <= 0) {
 
-			if (val.mod(i).equals(BigInteger.ZERO)) {
-
-				final NumberFactored divisor =
-						new NumberFactored(i);
-
-				if (divisor.isPrimeNumber()) {
-					divisors.add(divisor);
-				}
-			}
-
 			i = i.add(BigInteger.ONE);
+
+			if (n.mod(i).equals(BigInteger.ZERO)) {
+				return i;
+			}
 		}
 
-		if (divisors.isEmpty()) {
-			divisors.add(this);
+		return i;
+	}
+
+	public void initDivisors() {
+
+		
+		if (val.compareTo(BigInteger.ZERO) <= 0) {
+			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
 		}
+		BigInteger limit = useThreshold ? val.sqrt() : val;
+		BigInteger n = findLeastDivisor(val);
+		BigInteger total = BigInteger.ONE;
+		
+		for (; total.compareTo(limit) < 0; total = total.multiply(n)) {
+			n = findLeastDivisor(val.divide(total));
+			divisors.add(n);
+			
+			
+		}
+
 	}
 
 	public BigInteger getVal() {
@@ -106,10 +112,9 @@ public class NumberFactored {
 
 	public boolean isPrimeNumber() {
 
-		for (NumberFactored divisor : divisors) {
+		for (BigInteger divisor : divisors) {
 
-			if (!divisor.getVal().equals(BigInteger.ONE)
-					&& !divisor.getVal().equals(getVal())) {
+			if (!divisor.equals(BigInteger.ONE) && !divisor.equals(getVal())) {
 
 				return false;
 			}
@@ -134,8 +139,7 @@ public class NumberFactored {
 		return result;
 	}
 
-	public StringBuilder getGeneralStateAsStringBuilder(
-			boolean cutBounds) {
+	public StringBuilder getGeneralStateAsStringBuilder(boolean cutBounds) {
 
 		final StringBuilder result = new StringBuilder();
 
@@ -154,25 +158,20 @@ public class NumberFactored {
 		return result;
 	}
 
-	public List<NumberFactored> getClonedLocalDivisorsAsList(
-			final boolean cutBounds) {
+	public List<NumberFactored> getClonedLocalDivisorsAsList(final boolean cutBounds) {
 
 		final int amount = this.getDivisorsAmount();
 
-		final List<NumberFactored> result =
-				new LinkedList<NumberFactored>();
+		final List<NumberFactored> result = new LinkedList<NumberFactored>();
 
 		for (int i = 0; i < amount; i++) {
 
-			if ((divisors.get(i).val.equals(val)
-					|| divisors.get(i).val.equals(BigInteger.ONE))
-					&& cutBounds) {
+			if ((divisors.get(i).equals(val) || divisors.get(i).equals(BigInteger.ONE)) && cutBounds) {
 
 				continue;
 			}
 
-			final NumberFactored num =
-					new NumberFactored(divisors.get(i));
+			final NumberFactored num = new NumberFactored(divisors.get(i));
 
 			result.add(num);
 		}
@@ -180,14 +179,11 @@ public class NumberFactored {
 		return result;
 	}
 
-	public StringBuilder getClonedLocalDivisorsAsStringBuilder(
-			final boolean cutBounds) {
+	public StringBuilder getClonedLocalDivisorsAsStringBuilder(final boolean cutBounds) {
 
-		final List<NumberFactored> localClonedDivisorsList =
-				getClonedLocalDivisorsAsList(cutBounds);
+		final List<NumberFactored> localClonedDivisorsList = getClonedLocalDivisorsAsList(cutBounds);
 
-		final int amountOfDivisors =
-				localClonedDivisorsList.size();
+		final int amountOfDivisors = localClonedDivisorsList.size();
 
 		final StringBuilder result = new StringBuilder();
 
@@ -208,8 +204,7 @@ public class NumberFactored {
 		return result;
 	}
 
-	public StringBuilder getDivisorsStateAsStringBuilder(
-			final boolean cutBounds) {
+	public StringBuilder getDivisorsStateAsStringBuilder(final boolean cutBounds) {
 
 		final StringBuilder result = new StringBuilder();
 
@@ -222,7 +217,7 @@ public class NumberFactored {
 
 		return result;
 	}
-	
+
 	public StringBuilder getDivisorsList(boolean cutBounds) {
 		final StringBuilder result = new StringBuilder();
 		result.append(getClonedLocalDivisorsAsStringBuilder(cutBounds));
@@ -239,8 +234,7 @@ public class NumberFactored {
 		return result.toString();
 	}
 
-	private StringBuilder getIndentedNumberToFactorAsStringBuilder(
-			final BigInteger inputNumber,
+	private StringBuilder getIndentedNumberToFactorAsStringBuilder(final BigInteger inputNumber,
 			final int halfNumberOfSpaces) {
 
 		final StringBuilder result = new StringBuilder();
@@ -254,19 +248,15 @@ public class NumberFactored {
 		return result;
 	}
 
-	private StringBuilder getTreeAsStringBuilder(
-			final int indent) {
+	private StringBuilder getTreeAsStringBuilder(final int indent) {
 
 		final StringBuilder result = new StringBuilder();
-
-		for (final NumberFactored divisor : this.divisors) {
+		
+		for (final BigInteger divisor : this.divisors) {
 
 			if (isPrimeNumber()) {
 
-				result.append(
-						getIndentedNumberToFactorAsStringBuilder(
-								val,
-								indent));
+				result.append(getIndentedNumberToFactorAsStringBuilder(val, indent));
 
 				result.append(" is a prime number;");
 				result.append("\n");
@@ -274,29 +264,22 @@ public class NumberFactored {
 				break;
 			}
 
-			if (divisor.getVal().equals(BigInteger.ONE)
-					|| divisor.getVal().equals(val)) {
+			if (divisor.equals(BigInteger.ONE) || divisor.equals(val)) {
 
 				continue;
 			}
 
-			result.append(
-					getIndentedNumberToFactorAsStringBuilder(
-							val,
-							indent));
+			result.append(getIndentedNumberToFactorAsStringBuilder(val, indent));
 
 			result.append('/');
-			result.append(divisor.val);
+			result.append(divisor);
 			result.append('=');
 
-			result.append(val.divide(divisor.val));
+			result.append(val.divide(divisor));
 
 			result.append(";\n");
 
-			result.append(
-					new NumberFactored(
-							val.divide(divisor.getVal()))
-							.getTreeAsStringBuilder(indent + 1));
+			result.append(new NumberFactored(val.divide(divisor)).getTreeAsStringBuilder(indent + 1));
 		}
 
 		return result;
