@@ -17,9 +17,11 @@ public class NumberFactored {
 
 	private static final String NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0 = "number to factor must be greater than 0";
 	private final BigInteger val;
-	private final boolean useThreshold;
+	private final boolean useThreshold; // for checking if our number is prime, and perhaps for other uses.
 	private final List<BigInteger> divisors = new LinkedList<BigInteger>();
 
+	private boolean debugMode = false;
+	
 	// constructor methods.
 
 	/**
@@ -28,7 +30,7 @@ public class NumberFactored {
 	 * @param v number to factor.
 	 */
 	public NumberFactored(final BigInteger v) {
-		this(v, true);
+		this(v, false, false);
 	}
 
 	/**
@@ -43,7 +45,7 @@ public class NumberFactored {
 	 *
 	 * @throws IllegalArgumentException thrown when number to factor is less than 1.
 	 */
-	public NumberFactored(final BigInteger v, final boolean useThreshold) {
+	public NumberFactored(final BigInteger v, final boolean useThreshold, final boolean debugMode) {
 
 		if (v == null || v.compareTo(BigInteger.ZERO) <= 0) {
 			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
@@ -51,6 +53,7 @@ public class NumberFactored {
 
 		this.val = v;
 		this.useThreshold = useThreshold;
+		this.debugMode = debugMode;
 		this.initDivisors();
 	}
 
@@ -60,13 +63,13 @@ public class NumberFactored {
 	 * @param in object to copy.
 	 */
 	public NumberFactored(final NumberFactored in) {
-		this(in.val, in.useThreshold);
+		this(in.val, in.useThreshold, false);
 	}
 
 	// methods.
 	
 	public static boolean isPrimeNumber(BigInteger n) {
-		NumberFactored num = new NumberFactored(n, true);
+		NumberFactored num = new NumberFactored(n, true, false);
 		return num.isPrimeNumber();
 	}
 
@@ -95,7 +98,23 @@ public class NumberFactored {
 	public void initDivisors() {		
 		if (val.compareTo(BigInteger.ZERO) <= 0) {
 			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
-		}		
+		}
+		
+		// checking for divisors for prime numers can be expensive time-wise, so we check if number is prime first.
+		if (!useThreshold && val.isProbablePrime(3)) {
+			if (debugMode) {
+				System.out.println(val+" is probably a prime number");
+			}
+			if (NumberFactored.isPrimeNumber(val)) {
+				if (debugMode) {
+					System.out.println(val+" is prime number");
+				}
+				return;
+			}
+		}
+		if (debugMode) {
+			System.out.println(val+" is not a prime number");
+		}
 		
 		BigInteger limit = useThreshold ? val.sqrt() : val;
 		BigInteger n = findLeastDivisor(val);
