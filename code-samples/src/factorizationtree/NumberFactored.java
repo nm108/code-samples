@@ -101,7 +101,7 @@ public class NumberFactored {
 		}
 		
 		// checking for divisors for prime numers can be expensive time-wise, so we check if number is prime first.
-		if (!useThreshold && val.isProbablePrime(3)) {
+		if (!useThreshold && val.isProbablePrime(6)) {
 			if (debugMode) {
 				System.out.println(val+" is probably a prime number");
 			}
