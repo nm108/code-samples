@@ -63,7 +63,7 @@ public class NumberFactored {
 	 * @param in object to copy.
 	 */
 	public NumberFactored(final NumberFactored in) {
-		this(in.val, in.useThreshold, false);
+		this(in.val, in.useThreshold, in.debugMode);
 	}
 
 	// methods.
@@ -115,6 +115,7 @@ public class NumberFactored {
 		if (debugMode) {
 			System.out.println(val+" is not a prime number");
 		}
+
 		
 		BigInteger limit = useThreshold ? val.sqrt() : val;
 		BigInteger n = findLeastDivisor(val);
