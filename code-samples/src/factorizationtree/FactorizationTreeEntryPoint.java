@@ -14,16 +14,18 @@ public class FactorizationTreeEntryPoint {
 //		BigInteger num = new BigInteger(""+108*108);
 //		BigInteger num = new BigInteger(""+102);
 //		BigInteger num = new BigInteger("108");
-		BigInteger num = new BigInteger("103");
+		BigInteger num = new BigInteger("39916801");
+//		BigInteger num = new BigInteger("992142268");
 //		BigInteger num = new BigInteger("999999999999999999999999");
 		
 		
-		System.out.println(num+" is prime number = "+ NumberFactored.isPrimeNumber(num));
-
 //		NumberFactored n = new NumberFactored(108, useThreshold);
 //		 NumberFactored n = new NumberFactored(36*101, useThreshold);
-		 NumberFactored n1 = new NumberFactored(num, useThreshold);
+		 NumberFactored n1 = new NumberFactored(num, useThreshold, true);
+		 
 		 NumberFactored n = new NumberFactored(n1);
+		 
+		 
 
 //		System.out.println(n.getGeneralStateAsStringBuilder(cutBounds));
 		System.out.println("Divisors List: " + n.getClonedLocalDivisorsAsList(cutBounds));
