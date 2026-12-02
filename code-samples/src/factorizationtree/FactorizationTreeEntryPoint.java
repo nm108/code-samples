@@ -8,12 +8,13 @@ public class FactorizationTreeEntryPoint {
 	// entry point.
 	
 	public static void main(String[] args) {
-		boolean useThreshold = true;
+		boolean useThreshold = false;
 		boolean cutBounds = true;
 //		BigInteger num = new BigInteger(""+36*101);
 //		BigInteger num = new BigInteger(""+108);
-//		BigInteger num = new BigInteger(""+102);
-		BigInteger num = new BigInteger("9999999999999999");
+		BigInteger num = new BigInteger(""+102);
+//		BigInteger num = new BigInteger("108");
+//		BigInteger num = new BigInteger("9999999999999999999999");
 
 //		NumberFactored n = new NumberFactored(108, useThreshold);
 //		 NumberFactored n = new NumberFactored(36*101, useThreshold);
@@ -24,6 +25,8 @@ public class FactorizationTreeEntryPoint {
 		System.out.println("Divisors List: " + n.getClonedLocalDivisorsAsList(cutBounds));
 //		System.out.println(n.getTreeAsStringBuilder());
 
+//		System.out.println("FLD "+new NumberFactored(new BigInteger("16")).findLeastDivisor(new BigInteger(""+27)));
+		
 	}
 
 }
