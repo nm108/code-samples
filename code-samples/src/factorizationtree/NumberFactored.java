@@ -128,9 +128,22 @@ public class NumberFactored {
 
 		for (; total.compareTo(val) < 0
 				&& n.compareTo(limit) <= 0; total = total.multiply(n), n = findLeastDivisor(val.divide(total))) {
-			divisors.add(n);
-		}
+			divisors.add(n);				
+		}		
 
+	}
+	
+	public BigInteger getTotal() {
+		BigInteger result = BigInteger.ONE;
+		for (BigInteger i : divisors) {
+			result = result.multiply(i);
+		}
+		return result;
+	}
+	
+	// for finding remaining last divisor after calculations with threshold set to true
+	public BigInteger getRest(BigInteger total) {
+		return val.divide(total);			
 	}
 
 	public BigInteger getVal() {
@@ -182,11 +195,11 @@ public class NumberFactored {
 		return result;
 	}
 
-	public List<NumberFactored> getClonedLocalDivisorsAsList(final boolean cutBounds) {
+	public List<BigInteger> getClonedLocalDivisorsAsList(final boolean cutBounds) {
 
 		final int amount = this.getDivisorsAmount();
 
-		final List<NumberFactored> result = new LinkedList<NumberFactored>();
+		final List<BigInteger> result = new LinkedList<BigInteger>();
 
 		for (int i = 0; i < amount; i++) {
 
@@ -195,7 +208,7 @@ public class NumberFactored {
 				continue;
 			}
 
-			final NumberFactored num = new NumberFactored(divisors.get(i));
+			final BigInteger num = divisors.get(i);
 
 			result.add(num);
 		}
@@ -205,7 +218,7 @@ public class NumberFactored {
 
 	public StringBuilder getClonedLocalDivisorsAsStringBuilder(final boolean cutBounds) {
 
-		final List<NumberFactored> localClonedDivisorsList = getClonedLocalDivisorsAsList(cutBounds);
+		final List<BigInteger> localClonedDivisorsList = getClonedLocalDivisorsAsList(cutBounds);
 
 		final int amountOfDivisors = localClonedDivisorsList.size();
 
@@ -216,7 +229,7 @@ public class NumberFactored {
 		for (int i = 0; i < amountOfDivisors; i++) {
 
 			result.append(" ");
-			result.append(localClonedDivisorsList.get(i).getVal());
+			result.append(localClonedDivisorsList.get(i));
 
 			if (i < amountOfDivisors - 1) {
 				result.append(",");
@@ -242,7 +255,7 @@ public class NumberFactored {
 		return result;
 	}
 
-	public StringBuilder getDivisorsList(boolean cutBounds) {
+	public StringBuilder getDivisorsListAsStringBuilder(boolean cutBounds) {
 		final StringBuilder result = new StringBuilder();
 		result.append(getClonedLocalDivisorsAsStringBuilder(cutBounds));
 		return result;
