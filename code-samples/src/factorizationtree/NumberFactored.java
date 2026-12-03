@@ -27,15 +27,6 @@ public class NumberFactored {
 	/**
 	 * @author Andrzej Wysocki.
 	 *
-	 * @param v number to factor.
-	 */
-	public NumberFactored(final BigInteger v) {
-		this(v, false, false);
-	}
-
-	/**
-	 * @author Andrzej Wysocki.
-	 *
 	 * @param v            number to factor.
 	 *
 	 * @param useThreshold to find factorization of number v, we do not need to
@@ -55,6 +46,21 @@ public class NumberFactored {
 		this.useThreshold = useThreshold;
 		this.debugMode = debugMode;
 		this.initDivisors();
+	}
+	
+	public NumberFactored(BigInteger v) {
+		this.val = v;
+		this.useThreshold = true;
+		this.debugMode = false;
+		
+		this.initDivisors();
+		
+		BigInteger total = getTotal();
+		BigInteger rest = getRest(total);
+		
+		if (!rest.equals(BigInteger.ONE) && (!rest.equals(val))) {
+			divisors.add(rest);
+		}		 
 	}
 
 	/**
