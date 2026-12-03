@@ -14,9 +14,9 @@ public class FactorizationTreeEntryPoint {
 //		BigInteger num = new BigInteger(""+108*108);
 //		BigInteger num = new BigInteger(""+102);
 //		BigInteger num = new BigInteger("108");
-		BigInteger num = new BigInteger("433494437");
+//		BigInteger num = new BigInteger("433494437");
 //		BigInteger num = new BigInteger("992142268");
-//		BigInteger num = new BigInteger("999999999999999999999999");
+		BigInteger num = new BigInteger("999999999999999999999999");
 		
 		
 //		NumberFactored n = new NumberFactored(108, useThreshold);
