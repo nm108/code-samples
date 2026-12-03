@@ -11,7 +11,7 @@ public class FactorizationTreeEntryPoint {
 		BigInteger num = new BigInteger(""+2*3*17);
 		NumberFactored n1 = new NumberFactored(num);
 		
-		List<BigInteger> divisors = n1.getClonedLocalDivisorsAsList(true);
+		List<BigInteger> divisors = n1.getClonedDivisorsList();
 		System.out.println("Divisors List: " + divisors);
 		
 //		boolean useThreshold = false;
@@ -27,7 +27,7 @@ public class FactorizationTreeEntryPoint {
 //		BigInteger num = new BigInteger("992142268");
 //		BigInteger num = new BigInteger("99999999999999999999999999");
 //		BigInteger num = new BigInteger(""+5471);
-		
+//		BigInteger num = new BigInteger("999999999999999999999999");
 		
 //		BigInteger fact = new BigInteger(""+3);
 //		fact = fact.multiply(new BigInteger(""+3));
