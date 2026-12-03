@@ -201,8 +201,8 @@ public class NumberFactored {
 		return result;
 	}
 
-	public List<BigInteger> getClonedLocalDivisorsAsList(final boolean cutBounds) {
-
+	public List<BigInteger> getClonedDivisorsList() {
+		final boolean cutBounds = true;
 		final int amount = this.getDivisorsAmount();
 
 		final List<BigInteger> result = new LinkedList<BigInteger>();
@@ -224,7 +224,7 @@ public class NumberFactored {
 
 	public StringBuilder getClonedLocalDivisorsAsStringBuilder(final boolean cutBounds) {
 
-		final List<BigInteger> localClonedDivisorsList = getClonedLocalDivisorsAsList(cutBounds);
+		final List<BigInteger> localClonedDivisorsList = getClonedDivisorsList();
 
 		final int amountOfDivisors = localClonedDivisorsList.size();
 
@@ -252,7 +252,7 @@ public class NumberFactored {
 		final StringBuilder result = new StringBuilder();
 
 		result.append("  Divisors amount: ");
-		result.append(getClonedLocalDivisorsAsList(cutBounds).size());
+		result.append(getClonedDivisorsList().size());
 		result.append(";\n");
 
 		result.append("  Divisors List: ");
