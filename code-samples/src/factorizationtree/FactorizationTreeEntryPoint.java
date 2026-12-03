@@ -8,16 +8,26 @@ public class FactorizationTreeEntryPoint {
 	// entry point.
 	
 	public static void main(String[] args) {
-		boolean useThreshold = true;
-		boolean cutBounds = true;
+		BigInteger num = new BigInteger(""+2*3*17);
+		NumberFactored n1 = new NumberFactored(num);
+		
+		List<BigInteger> divisors = n1.getClonedLocalDivisorsAsList(true);
+		System.out.println("Divisors List: " + divisors);
+		
+//		boolean useThreshold = false;
+//		boolean cutBounds = true;
 //		BigInteger num = new BigInteger(""+36*101);
 //		BigInteger num = new BigInteger(""+108*108);
-		BigInteger num = new BigInteger(""+2*3*5471*191);
+//		BigInteger num = new BigInteger(""+2*3*5471*191);
+		
+//		num = num.multiply(new BigInteger(""+5471));
 //		BigInteger num = new BigInteger(""+1490789); // prime number
 //		BigInteger num = new BigInteger("108");
 //		BigInteger num = new BigInteger("433494437"); // prime number;
 //		BigInteger num = new BigInteger("992142268");
 //		BigInteger num = new BigInteger("99999999999999999999999999");
+//		BigInteger num = new BigInteger(""+5471);
+		
 		
 //		BigInteger fact = new BigInteger(""+3);
 //		fact = fact.multiply(new BigInteger(""+3));
@@ -33,26 +43,27 @@ public class FactorizationTreeEntryPoint {
 		
 //		NumberFactored n = new NumberFactored(108, useThreshold);
 //		 NumberFactored n = new NumberFactored(36*101, useThreshold);
-		 NumberFactored n1 = new NumberFactored(num, useThreshold, true);
+//		 NumberFactored n1 = new NumberFactored(num, useThreshold, true);
+//		 NumberFactored n1 = new NumberFactored(num);
 		 
-		 BigInteger total = n1.getTotal();
-		 BigInteger rest = n1.getRest(total);
+//		 BigInteger total = n1.getTotal();
+//		 BigInteger rest = n1.getRest(total);
 		 
-		 System.out.println("total = "+total);
+//		 System.out.println("total = "+total);
 		 
-		 System.out.println("rest = "+rest);
+//		 System.out.println("rest = "+rest);
 		 
 //		 NumberFactored n = new NumberFactored(n1);
 		 
 		 
 
 //		System.out.println(n.getGeneralStateAsStringBuilder(cutBounds));
-		List<BigInteger> divisors = n1.getClonedLocalDivisorsAsList(cutBounds);
-		System.out.println("Divisors List: " + divisors);
-		if (!rest.equals(BigInteger.ONE) && (!rest.equals(n1.getVal()))) {
-			divisors.add(rest);
-		}
-		System.out.println("Divisors list with rest: "+divisors);
+//		List<BigInteger> divisors = n1.getClonedLocalDivisorsAsList(true);
+//		System.out.println("Divisors List: " + divisors);
+//		if (!rest.equals(BigInteger.ONE) && (!rest.equals(n1.getVal()))) {
+//			divisors.add(rest);
+//		}
+//		System.out.println("Divisors list with rest: "+divisors);
 		
 //		System.out.println(n.getTreeAsStringBuilder());
 
