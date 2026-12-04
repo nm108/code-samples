@@ -76,13 +76,15 @@ public class Factorizator {
 		this(in.val, in.useThreshold, in.debugMode);
 	}
 
-	// methods.
+	// static convenience methods.
 
 	public static boolean isPrimeNumber(BigInteger n) {
 		Factorizator num = new Factorizator(n, true, false);
 		return num.isPrimeNumber();
 	}
 
+	// methods.
+	
 	public BigInteger findLeastDivisor(BigInteger n) {
 
 		if (n.compareTo(BigInteger.ZERO) <= 0) {
@@ -174,36 +176,6 @@ public class Factorizator {
 		return divisors.size();
 	}
 
-	public StringBuilder getTreeAsStringBuilder() {
-
-		final StringBuilder result = new StringBuilder();
-
-		result.append(getVal());
-		result.append(" number factored:\n");
-
-		result.append(getTreeAsStringBuilder(1));
-
-		return result;
-	}
-
-	public StringBuilder getGeneralStateAsStringBuilder(boolean cutBounds) {
-
-		final StringBuilder result = new StringBuilder();
-
-		result.append("General state:\n");
-
-		result.append("  Use Threshold: ");
-		result.append(useThreshold);
-		result.append(";\n");
-
-		result.append("  Cut Bounds: ");
-		result.append(cutBounds);
-		result.append(";\n");
-
-		result.append(getDivisorsStateAsStringBuilder(cutBounds));
-
-		return result;
-	}
 
 	public List<BigInteger> getClonedDivisorsList() {
 		final boolean cutBounds = true;
@@ -226,50 +198,6 @@ public class Factorizator {
 		return result;
 	}
 
-	public StringBuilder getClonedLocalDivisorsAsStringBuilder(final boolean cutBounds) {
-
-		final List<BigInteger> localClonedDivisorsList = getClonedDivisorsList();
-
-		final int amountOfDivisors = localClonedDivisorsList.size();
-
-		final StringBuilder result = new StringBuilder();
-
-		result.append("[");
-
-		for (int i = 0; i < amountOfDivisors; i++) {
-
-			result.append(" ");
-			result.append(localClonedDivisorsList.get(i));
-
-			if (i < amountOfDivisors - 1) {
-				result.append(",");
-			}
-		}
-
-		result.append(" ];\n");
-
-		return result;
-	}
-
-	public StringBuilder getDivisorsStateAsStringBuilder(final boolean cutBounds) {
-
-		final StringBuilder result = new StringBuilder();
-
-		result.append("  Divisors amount: ");
-		result.append(getClonedDivisorsList().size());
-		result.append(";\n");
-
-		result.append("  Divisors List: ");
-		result.append(getClonedLocalDivisorsAsStringBuilder(cutBounds));
-
-		return result;
-	}
-
-	public StringBuilder getDivisorsListAsStringBuilder(boolean cutBounds) {
-		final StringBuilder result = new StringBuilder();
-		result.append(getClonedLocalDivisorsAsStringBuilder(cutBounds));
-		return result;
-	}
 
 	@Override
 	public String toString() {
@@ -277,58 +205,8 @@ public class Factorizator {
 		StringBuilder result = new StringBuilder();
 
 		result.append(getVal());
+		result.append(divisors);
 
 		return result.toString();
-	}
-
-	private StringBuilder getIndentedNumberToFactorAsStringBuilder(final BigInteger inputNumber,
-			final int halfNumberOfSpaces) {
-
-		final StringBuilder result = new StringBuilder();
-
-		for (int i = 0; i < halfNumberOfSpaces; i++) {
-			result.append("  ");
-		}
-
-		result.append(inputNumber);
-
-		return result;
-	}
-
-	private StringBuilder getTreeAsStringBuilder(final int indent) {
-
-		final StringBuilder result = new StringBuilder();
-
-		for (final BigInteger divisor : this.divisors) {
-
-			if (isPrimeNumber()) {
-
-				result.append(getIndentedNumberToFactorAsStringBuilder(val, indent));
-
-				result.append(" is a prime number;");
-				result.append("\n");
-
-				break;
-			}
-
-			if (divisor.equals(BigInteger.ONE) || divisor.equals(val)) {
-
-				continue;
-			}
-
-			result.append(getIndentedNumberToFactorAsStringBuilder(val, indent));
-
-			result.append('/');
-			result.append(divisor);
-			result.append('=');
-
-			result.append(val.divide(divisor));
-
-			result.append(";\n");
-
-			result.append(new Factorizator(val.divide(divisor)).getTreeAsStringBuilder(indent + 1));
-		}
-
-		return result;
 	}
 }
