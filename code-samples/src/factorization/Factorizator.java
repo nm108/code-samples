@@ -34,11 +34,6 @@ public class Factorizator {
 	 * 
 	 */
 	public Factorizator(BigInteger v) {
-		
-		if (v == null || v.compareTo(BigInteger.ZERO) <= 0) {
-			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
-		}
-		
 		this.val = v;
 		this.useThreshold = true;
 		this.debugMode = false;
@@ -81,11 +76,6 @@ public class Factorizator {
 	 * @throws IllegalArgumentException thrown when number to factor is less than 1.
 	 */
 	private Factorizator(final BigInteger v, final boolean useThreshold, final boolean debugMode) {
-
-		if (v == null || v.compareTo(BigInteger.ZERO) <= 0) {
-			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
-		}
-
 		this.val = v;
 		this.useThreshold = useThreshold;
 		this.debugMode = debugMode;
@@ -231,6 +221,4 @@ public class Factorizator {
 	private BigInteger getRest(BigInteger total) {
 		return val.divide(total);
 	}
-
-
 }
