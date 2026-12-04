@@ -58,6 +58,10 @@ public class NumberFactored {
 		BigInteger total = getTotal();
 		BigInteger rest = getRest(total);
 		
+		if (debugMode) {
+			System.out.println("rest = "+rest);
+		}
+		
 		if (!rest.equals(BigInteger.ONE) && (!rest.equals(val))) {
 			divisors.add(rest);
 		}		 
