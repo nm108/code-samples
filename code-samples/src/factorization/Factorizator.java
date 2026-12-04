@@ -34,6 +34,11 @@ public class Factorizator {
 	 * 
 	 */
 	public Factorizator(BigInteger v) {
+		
+		if (v == null || v.compareTo(BigInteger.ZERO) <= 0) {
+			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
+		}
+		
 		this.val = v;
 		this.useThreshold = true;
 		this.debugMode = false;
