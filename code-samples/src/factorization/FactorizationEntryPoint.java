@@ -10,7 +10,7 @@ public class FactorizationEntryPoint {
 		final Factorizator f = new Factorizator(num);
 		
 		System.out.println("For number: " + f.getVal());
-		System.out.println("Divisors List: " + f.getClonedDivisorsList());		
+		System.out.println("Divisors List: " + f.getClonedDivisorsList());
 	}
 
 }
