@@ -128,22 +128,15 @@ public class Factorizator {
 	 */
 	public List<BigInteger> getClonedDivisorsList() {
 		final boolean cutBounds = true;
-		final int amount = this.getDivisorsAmount();
-
 		final List<BigInteger> result = new LinkedList<BigInteger>();
 
-		for (int i = 0; i < amount; i++) {
-
-			if ((divisors.get(i).equals(val) || divisors.get(i).equals(BigInteger.ONE)) && cutBounds) {
-
+		for (BigInteger divisor : divisors) {
+			if ((divisor.equals(val) || divisor.equals(BigInteger.ONE)) && cutBounds) {
 				continue;
 			}
-
-			final BigInteger num = divisors.get(i);
-
-			result.add(num);
+			result.add(new BigInteger(divisor.toString()));
 		}
-
+		
 		return result;
 	}
 
