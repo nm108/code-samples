@@ -12,7 +12,7 @@ public class FactorizationEntryPoint {
 		Factorizator n1 = new Factorizator(num);
 		
 		List<BigInteger> divisors = n1.getClonedDivisorsList();
-		System.out.println("Divisors List: " + divisors);
+		System.out.println("For number: "+n1.getVal()+"\nDivisors List: " + divisors);
 		
 //		boolean useThreshold = false;
 //		boolean cutBounds = true;
