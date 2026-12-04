@@ -40,8 +40,8 @@ public class Factorizator {
 
 		this.initDivisors();
 
-		BigInteger total = getTotal();
-		BigInteger rest = getRest(total);
+		final BigInteger total = getTotal();
+		final BigInteger rest = getRest(total);
 
 		if (debugMode) {
 			System.out.println("rest = " + rest);
@@ -90,12 +90,11 @@ public class Factorizator {
 	}
 
 	public static BigInteger findLeastDivisor(BigInteger n) {
-
 		if (n.compareTo(BigInteger.ZERO) <= 0) {
 			throw new IllegalArgumentException(NUMBER_TO_FACTOR_MUST_BE_GREATER_THAN_0);
 		}
 
-		BigInteger limit = n;
+		final BigInteger limit = n;
 
 		BigInteger i = BigInteger.ONE;
 
@@ -143,7 +142,7 @@ public class Factorizator {
 	@Override
 	public String toString() {
 
-		StringBuilder result = new StringBuilder();
+		final StringBuilder result = new StringBuilder();
 
 		result.append("Val = " + getVal()+"\n");
 		result.append("Divisors = " + divisors);
@@ -180,7 +179,7 @@ public class Factorizator {
 			System.out.println("using threshold, skipping the prime number check");
 		}
 
-		BigInteger limit = useThreshold ? val.sqrt() : val;
+		final BigInteger limit = useThreshold ? val.sqrt() : val;
 		BigInteger n = findLeastDivisor(val);
 		BigInteger total = BigInteger.ONE;
 
