@@ -51,7 +51,7 @@ public class Factorizator {
 	public Factorizator(BigInteger v) {
 		this.val = v;
 		this.useThreshold = true;
-		this.debugMode = true;
+		this.debugMode = false;
 		
 		this.initDivisors();
 		
