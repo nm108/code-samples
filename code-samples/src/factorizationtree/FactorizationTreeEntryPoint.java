@@ -3,13 +3,13 @@ package factorizationtree;
 import java.math.BigInteger;
 import java.util.List;
 
-public class FactorizationTreeEntryPoint {
+public class FactorizationEntryPoint {
 
 	// entry point.
 	
 	public static void main(String[] args) {
-		BigInteger num = new BigInteger(""+2*3*17);
-		NumberFactored n1 = new NumberFactored(num);
+		BigInteger num = new BigInteger(""+121*127);
+		Factorizator n1 = new Factorizator(num);
 		
 		List<BigInteger> divisors = n1.getClonedDivisorsList();
 		System.out.println("Divisors List: " + divisors);
