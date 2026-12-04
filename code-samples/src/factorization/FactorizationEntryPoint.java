@@ -1,17 +1,16 @@
 package factorization;
 
 import java.math.BigInteger;
-import java.util.List;
 
 public class FactorizationEntryPoint {
 
 	// entry point.
 	public static void main(String[] args) {
-		BigInteger num = new BigInteger(""+108*127);
-		Factorizator n1 = new Factorizator(num);
+		final BigInteger num = new BigInteger(""+108*127);
+		final Factorizator f = new Factorizator(num);
 		
-		List<BigInteger> divisors = n1.getClonedDivisorsList();
-		System.out.println("For number: "+n1.getVal()+"\nDivisors List: " + divisors);		
+		System.out.println("For number: " + f.getVal());
+		System.out.println("Divisors List: " + f.getClonedDivisorsList());		
 	}
 
 }
