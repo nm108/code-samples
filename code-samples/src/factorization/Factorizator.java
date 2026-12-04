@@ -122,13 +122,7 @@ public class Factorizator {
 	}
 
 	// methods.
-
-	// for finding remaining last divisor after calculations
-	// with threshold set to true
-	public BigInteger getRest(BigInteger total) {
-		return val.divide(total);
-	}
-
+	
 	public BigInteger getVal() {
 		return val;
 	}
@@ -231,5 +225,12 @@ public class Factorizator {
 
 		return true;
 	}
+	
+	// for finding remaining last divisor after calculations
+	// with threshold set to true
+	private BigInteger getRest(BigInteger total) {
+		return val.divide(total);
+	}
+
 
 }
